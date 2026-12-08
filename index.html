@@ -1,0 +1,2429 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="GameZone - Toko game digital modern">
+<title>GameZone | Gaming Store</title>
+
+<style>
+/* =====================================
+   01. GLOBAL STYLE
+===================================== */
+
+:root {
+    --bg: #031c68;
+    --bg2: #068cda;
+    --card: #006ab1;
+    --card2: #1a2338;
+    --text: #ffffff;
+    --muted: #9ba7bd;
+    --blue: #00ccff;
+    --purple: #0074e0;
+    --pink: #ff2d75;
+    --green: #27e27b;
+    --border: rgba(255,255,255,.1);
+    --shadow: 0 15px 40px rgba(0,0,0,.35);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: Arial, Helvetica, sans-serif;
+    overflow-x: hidden;
+}
+
+button,
+input,
+select {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.container {
+    width: 90%;
+    max-width: 1250px;
+    margin: auto;
+}
+
+.section {
+    padding: 75px 0;
+}
+
+.section-title {
+    font-size: 32px;
+    margin-bottom: 12px;
+}
+
+.section-subtitle {
+    color: var(--muted);
+    margin-bottom: 35px;
+    line-height: 1.6;
+}
+
+/* =====================================
+   02. HEADER
+===================================== */
+
+header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background: rgba(8,11,20,.94);
+    backdrop-filter: blur(15px);
+    border-bottom: 1px solid var(--border);
+}
+
+.navbar {
+    height: 78px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+}
+
+.logo {
+    font-size: 26px;
+    font-weight: 900;
+    color: var(--blue);
+    letter-spacing: 1px;
+}
+
+.logo span {
+    color: var(--pink);
+}
+
+.nav-links {
+    display: flex;
+    gap: 28px;
+    list-style: none;
+}
+
+.nav-links a {
+    color: var(--muted);
+    font-size: 14px;
+    transition: .3s;
+}
+
+.nav-links a:hover {
+    color: var(--blue);
+}
+
+.nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.search-box {
+    display: flex;
+    align-items: center;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 9px 12px;
+}
+
+.search-box input {
+    background: transparent;
+    border: none;
+    outline: none;
+    color: white;
+    width: 140px;
+}
+
+.search-box button {
+    background: transparent;
+    border: none;
+    color: var(--blue);
+}
+
+.cart-button {
+    border: none;
+    border-radius: 9px;
+    background: var(--purple);
+    color: white;
+    padding: 11px 15px;
+    font-weight: bold;
+}
+
+.cart-button:hover {
+    background: var(--pink);
+}
+
+.menu-toggle {
+    display: none;
+    border: none;
+    background: transparent;
+    color: white;
+    font-size: 25px;
+}
+
+/* =====================================
+   03. HERO
+===================================== */
+
+.hero {
+    min-height: 540px;
+    display: flex;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+    background:
+        radial-gradient(circle at 80% 30%, #0c0ea1 0%, transparent 35%),
+        linear-gradient(120deg,#0839ce,#111a32);
+}
+
+.hero::before {
+    content: "";
+    position: absolute;
+    width: 400px;
+    height: 400px;
+    right: 5%;
+    top: 60px;
+    border-radius: 50%;
+    background: var(--purple);
+    filter: blur(150px);
+    opacity: .3;
+}
+
+.hero-content {
+    max-width: 650px;
+    position: relative;
+    z-index: 2;
+}
+
+.hero-label {
+    display: inline-block;
+    color: var(--blue);
+    border: 1px solid var(--blue);
+    padding: 9px 15px;
+    border-radius: 30px;
+    margin-bottom: 20px;
+    font-size: 12px;
+    letter-spacing: 2px;
+}
+
+.hero h1 {
+    font-size: clamp(40px,6vw,68px);
+    line-height: 1.1;
+    margin-bottom: 22px;
+}
+
+.hero h1 span {
+    color: var(--blue);
+}
+
+.hero p {
+    color: var(--muted);
+    font-size: 16px;
+    line-height: 1.8;
+    max-width: 540px;
+    margin-bottom: 30px;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.btn {
+    padding: 14px 22px;
+    border-radius: 8px;
+    border: none;
+    font-weight: bold;
+    transition: .3s;
+}
+
+.btn-primary {
+    background: var(--blue);
+    color: #06111a;
+}
+
+.btn-primary:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(0,217,255,.3);
+}
+
+.btn-outline {
+    border: 1px solid var(--border);
+    background: transparent;
+    color: white;
+}
+
+.btn-outline:hover {
+    border-color: var(--blue);
+    color: var(--blue);
+}
+
+/* =====================================
+   04. STATISTIK
+===================================== */
+
+.stats {
+    background: var(--bg2);
+    padding: 28px 0;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4,1fr);
+    gap: 20px;
+    text-align: center;
+}
+
+.stat h2 {
+    color: var(--blue);
+    font-size: 28px;
+    margin-bottom: 7px;
+}
+
+.stat p {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+/* =====================================
+   05. CATEGORY
+===================================== */
+
+.category-grid {
+    display: grid;
+    grid-template-columns: repeat(6,1fr);
+    gap: 17px;
+}
+
+.category-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    text-align: center;
+    padding: 25px 10px;
+    transition: .3s;
+}
+
+.category-card:hover {
+    transform: translateY(-6px);
+    border-color: var(--blue);
+    background: var(--card2);
+}
+
+.category-icon {
+    font-size: 35px;
+    margin-bottom: 12px;
+}
+
+.category-card h3 {
+    font-size: 14px;
+}
+
+/* =====================================
+   06. PROMO BANNER
+===================================== */
+
+.promo {
+    padding: 40px;
+    border-radius: 18px;
+    background:
+        linear-gradient(100deg,rgba(0, 82, 235, 0.95),rgba(3, 18, 231, 0.7)),
+        linear-gradient(45deg,#0084ff,#171d3c);
+    border: 1px solid rgba(0, 32, 214, 0.4);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+    overflow: hidden;
+}
+
+.promo h2 {
+    font-size: 32px;
+    margin-bottom: 12px;
+}
+
+.promo p {
+    color: #d5c9ee;
+    line-height: 1.7;
+}
+
+.promo strong {
+    color: var(--blue);
+}
+
+.countdown {
+    display: flex;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.time-box {
+    background: rgba(8, 81, 216, 0.3);
+    border: 1px solid rgba(0, 81, 255, 0.15);
+    padding: 12px;
+    border-radius: 8px;
+    min-width: 58px;
+    text-align: center;
+}
+
+.time-box b {
+    display: block;
+    font-size: 22px;
+}
+
+.time-box span {
+    font-size: 10px;
+    color: var(--muted);
+}
+
+/* =====================================
+   07. GAME PRODUCTS
+===================================== */
+
+.product-toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 25px;
+    flex-wrap: wrap;
+}
+
+.filter-buttons {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.filter-btn {
+    padding: 9px 15px;
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: var(--muted);
+    border-radius: 30px;
+    font-size: 12px;
+}
+
+.filter-btn.active,
+.filter-btn:hover {
+    color: #06111a;
+    background: var(--blue);
+    border-color: var(--blue);
+}
+
+.sort-select {
+    background: var(--card);
+    color: white;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 10px;
+    outline: none;
+}
+
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(4,1fr);
+    gap: 22px;
+}
+
+.product-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    overflow: hidden;
+    transition: .3s;
+    position: relative;
+}
+
+.product-card:hover {
+    transform: translateY(-7px);
+    border-color: var(--purple);
+    box-shadow: var(--shadow);
+}
+
+.product-image {
+    height: 190px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 75px;
+    position: relative;
+    background: linear-gradient(135deg,#0148d6,#0027d6);
+}
+
+.product-card:nth-child(3n) .product-image {
+    background: linear-gradient(135deg,#054be0,#004fec);
+}
+
+.product-card:nth-child(3n + 1) .product-image {
+    background: linear-gradient(135deg,#0053c0,#003bbb);
+}
+
+.discount-badge {
+    position: absolute;
+    top: 13px;
+    left: 13px;
+    background: var(--pink);
+    padding: 6px 9px;
+    border-radius: 5px;
+    font-size: 11px;
+    font-weight: bold;
+}
+
+.wishlist {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    width: 33px;
+    height: 33px;
+    border-radius: 50%;
+    border: none;
+    color: white;
+    background: rgba(0, 119, 255, 0.45);
+    font-size: 17px;
+}
+
+.wishlist.active {
+    color: var(--pink);
+}
+
+.product-info {
+    padding: 17px;
+}
+
+.product-category {
+    font-size: 11px;
+    color: var(--blue);
+    margin-bottom: 9px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.product-info h3 {
+    font-size: 16px;
+    margin-bottom: 9px;
+}
+
+.rating {
+    color: #ffc857;
+    font-size: 12px;
+    margin-bottom: 13px;
+}
+
+.price-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+}
+
+.price {
+    font-size: 17px;
+    font-weight: bold;
+    color: var(--green);
+}
+
+.old-price {
+    color: var(--muted);
+    font-size: 11px;
+    text-decoration: line-through;
+    margin-top: 5px;
+}
+
+.add-button {
+    background: var(--purple);
+    color: white;
+    border: none;
+    padding: 9px 11px;
+    border-radius: 7px;
+    font-size: 12px;
+}
+
+.add-button:hover {
+    background: var(--blue);
+    color: #0b81e2;
+}
+
+.empty-result {
+    display: none;
+    text-align: center;
+    padding: 40px;
+    color: var(--muted);
+}
+
+/* =====================================
+   08. FEATURES
+===================================== */
+
+.feature-grid {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 20px;
+}
+
+.feature-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 28px;
+    border-radius: 13px;
+}
+
+.feature-icon {
+    font-size: 35px;
+    margin-bottom: 18px;
+}
+
+.feature-card h3 {
+    margin-bottom: 12px;
+}
+
+.feature-card p {
+    color: var(--muted);
+    line-height: 1.7;
+    font-size: 14px;
+}
+
+/* =====================================
+   09. TESTIMONIAL
+===================================== */
+
+.testimonial-grid {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 20px;
+}
+
+.testimonial {
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 25px;
+    border-radius: 13px;
+}
+
+.testimonial .stars {
+    color: #ffc857;
+    margin-bottom: 15px;
+}
+
+.testimonial p {
+    color: var(--muted);
+    line-height: 1.7;
+    font-size: 14px;
+    margin-bottom: 20px;
+}
+
+.customer {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.avatar {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: var(--purple);
+}
+
+.customer small {
+    color: var(--muted);
+}
+
+/* =====================================
+   10. NEWSLETTER
+===================================== */
+
+.newsletter {
+    background: linear-gradient(120deg,#0f41ca,#003cff);
+    padding: 55px 25px;
+    border-radius: 17px;
+    text-align: center;
+}
+
+.newsletter h2 {
+    font-size: 30px;
+    margin-bottom: 12px;
+}
+
+.newsletter p {
+    color: var(--muted);
+    margin-bottom: 25px;
+}
+
+.newsletter-form {
+    display: flex;
+    max-width: 450px;
+    margin: auto;
+    gap: 10px;
+}
+
+.newsletter-form input {
+    flex: 1;
+    min-width: 0;
+    padding: 13px;
+    background: #0646f5;
+    color: white;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    outline: none;
+}
+
+/* =====================================
+   11. FOOTER
+===================================== */
+
+footer {
+    background: #0b94d3;
+    padding: 60px 0 25px;
+    border-top: 1px solid var(--border);
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 35px;
+    margin-bottom: 45px;
+}
+
+.footer-about p {
+    color: var(--muted);
+    line-height: 1.8;
+    margin-top: 15px;
+    font-size: 14px;
+}
+
+.footer-column h3 {
+    margin-bottom: 18px;
+    font-size: 16px;
+}
+
+.footer-column a {
+    display: block;
+    color: var(--muted);
+    margin-bottom: 12px;
+    font-size: 13px;
+}
+
+.footer-column a:hover {
+    color: var(--blue);
+}
+
+.footer-bottom {
+    border-top: 1px solid var(--border);
+    padding-top: 22px;
+    color: var(--muted);
+    font-size: 12px;
+    text-align: center;
+}
+
+/* =====================================
+   12. CART DRAWER
+===================================== */
+
+.overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 105, 224, 0.7);
+    z-index: 1500;
+    opacity: 0;
+    visibility: hidden;
+    transition: .3s;
+}
+
+.overlay.show {
+    opacity: 1;
+    visibility: visible;
+}
+
+.cart-drawer {
+    position: fixed;
+    top: 0;
+    right: -450px;
+    width: 400px;
+    max-width: 90%;
+    height: 100%;
+    background: var(--bg2);
+    z-index: 1600;
+    padding: 25px;
+    transition: .35s;
+    display: flex;
+    flex-direction: column;
+}
+
+.cart-drawer.open {
+    right: 0;
+}
+
+.drawer-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.close-btn {
+    background: transparent;
+    border: none;
+    color: white;
+    font-size: 25px;
+}
+
+.cart-items {
+    flex: 1;
+    overflow-y: auto;
+}
+
+.cart-item {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 15px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.cart-item-info h4 {
+    font-size: 14px;
+    margin-bottom: 7px;
+}
+
+.cart-item-info p {
+    color: var(--green);
+    font-size: 13px;
+}
+
+.remove-item {
+    color: var(--pink);
+    background: transparent;
+    border: none;
+    font-size: 12px;
+}
+
+.cart-footer {
+    border-top: 1px solid var(--border);
+    padding-top: 20px;
+}
+
+.cart-total {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 17px;
+    font-size: 18px;
+}
+
+.checkout-button {
+    width: 100%;
+    padding: 14px;
+    border: none;
+    background: var(--green);
+    color: #006eff;
+    border-radius: 8px;
+    font-weight: bold;
+}
+
+/* =====================================
+   13. PRODUCT MODAL
+===================================== */
+
+.modal {
+    position: fixed;
+    inset: 0;
+    z-index: 2000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(2, 120, 255, 0.8);
+    opacity: 0;
+    visibility: hidden;
+    transition: .3s;
+}
+
+.modal.show {
+    opacity: 1;
+    visibility: visible;
+}
+
+.modal-content {
+    width: 500px;
+    max-width: 100%;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    padding: 28px;
+    position: relative;
+}
+
+.modal-close {
+    position: absolute;
+    top: 15px;
+    right: 18px;
+    background: transparent;
+    border: none;
+    color: white;
+    font-size: 25px;
+}
+
+.modal-image {
+    height: 170px;
+    display: grid;
+    place-items: center;
+    background: linear-gradient(135deg,#172747,#43266b);
+    border-radius: 10px;
+    font-size: 75px;
+    margin-bottom: 20px;
+}
+
+.modal-content h2 {
+    margin-bottom: 12px;
+}
+
+.modal-content p {
+    color: var(--muted);
+    line-height: 1.7;
+    margin-bottom: 15px;
+}
+
+/* =====================================
+   14. TOAST
+===================================== */
+
+.toast {
+    position: fixed;
+    bottom: 25px;
+    left: 50%;
+    transform: translate(-50%,100px);
+    background: var(--green);
+    color: #007dd1;
+    padding: 13px 22px;
+    border-radius: 8px;
+    font-weight: bold;
+    z-index: 3000;
+    transition: .3s;
+    opacity: 0;
+}
+
+.toast.show {
+    transform: translate(-50%,0);
+    opacity: 1;
+}
+
+/* =====================================
+   15. RESPONSIVE
+===================================== */
+
+@media(max-width:1000px) {
+    .product-grid {
+        grid-template-columns: repeat(3,1fr);
+    }
+
+    .category-grid {
+        grid-template-columns: repeat(3,1fr);
+    }
+
+    .nav-links {
+        gap: 15px;
+    }
+}
+
+@media(max-width:760px) {
+    .navbar {
+        height: 68px;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+
+    .nav-links {
+        display: none;
+        position: absolute;
+        top: 68px;
+        left: 0;
+        width: 100%;
+        background: var(--bg2);
+        padding: 25px;
+        flex-direction: column;
+        border-bottom: 1px solid var(--border);
+    }
+
+    .nav-links.show {
+        display: flex;
+    }
+
+    .search-box {
+        display: none;
+    }
+
+    .hero {
+        min-height: 480px;
+    }
+
+    .hero h1 {
+        font-size: 43px;
+    }
+
+    .stats-grid {
+        grid-template-columns: repeat(2,1fr);
+    }
+
+    .product-grid {
+        grid-template-columns: repeat(2,1fr);
+        gap: 12px;
+    }
+
+    .product-image {
+        height: 145px;
+        font-size: 55px;
+    }
+
+    .promo {
+        padding: 25px;
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .feature-grid,
+    .testimonial-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .footer-grid {
+        grid-template-columns: repeat(2,1fr);
+    }
+}
+
+@media(max-width:480px) {
+    .container {
+        width: 92%;
+    }
+
+    .section {
+        padding: 50px 0;
+    }
+
+    .section-title {
+        font-size: 26px;
+    }
+
+    .product-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .product-info {
+        padding: 12px;
+    }
+
+    .product-info h3 {
+        font-size: 13px;
+    }
+
+    .price {
+        font-size: 14px;
+    }
+
+    .add-button {
+        padding: 8px;
+        font-size: 10px;
+    }
+
+    .category-grid {
+        grid-template-columns: repeat(2,1fr);
+    }
+
+    .footer-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 20px;
+    }
+
+    .newsletter-form {
+        flex-direction: column;
+    }
+
+    .newsletter h2 {
+        font-size: 24px;
+    }
+
+    .countdown {
+        gap: 6px;
+    }
+
+    .time-box {
+        min-width: 48px;
+        padding: 9px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<header>
+    <div class="container navbar">
+        <a href="#" class="logo">GAME<span>ZONE</span></a>
+
+        <button class="menu-toggle" id="menuToggle">
+            ☰
+        </button>
+
+        <ul class="nav-links" id="navLinks">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#categories">Kategori</a></li>
+            <li><a href="#products">Game</a></li>
+            <li><a href="#features">Keunggulan</a></li>
+            <li><a href="#contact">Kontak</a></li>
+        </ul>
+
+        <div class="nav-actions">
+            <div class="search-box">
+                <input
+                    type="text"
+                    id="searchInput"
+                    placeholder="Cari game..."
+                >
+                <button onclick="searchProducts()">⌕</button>
+            </div>
+
+            <button class="cart-button" onclick="openCart()">
+                🛒 <span id="cartCount">0</span>
+            </button>
+        </div>
+    </div>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="home">
+    <div class="container">
+        <div class="hero-content">
+            <span class="hero-label">
+                WELCOME TO GAMEZONE
+            </span>
+
+            <h1>
+                LEVEL UP YOUR
+                <span>GAMING</span>
+                EXPERIENCE
+            </h1>
+
+            <p>
+                Temukan ribuan game digital favoritmu dengan harga
+                terbaik. Nikmati pengalaman belanja game yang cepat,
+                aman, dan menyenangkan.
+            </p>
+
+            <div class="hero-buttons">
+                <a href="#products" class="btn btn-primary">
+                    Belanja Sekarang
+                </a>
+
+                <a href="#categories" class="btn btn-outline">
+                    Jelajahi Game
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- STATISTICS -->
+<section class="stats">
+    <div class="container stats-grid">
+        <div class="stat">
+            <h2>10K+</h2>
+            <p>Game Terjual</p>
+        </div>
+
+        <div class="stat">
+            <h2>8K+</h2>
+            <p>Pelanggan</p>
+        </div>
+
+        <div class="stat">
+            <h2>500+</h2>
+            <p>Produk Digital</p>
+        </div>
+
+        <div class="stat">
+            <h2>24/7</h2>
+            <p>Layanan Online</p>
+        </div>
+    </div>
+</section>
+
+<!-- CATEGORY -->
+<section class="section" id="categories">
+    <div class="container">
+        <h2 class="section-title">Kategori Game</h2>
+
+        <p class="section-subtitle">
+            Pilih genre game favoritmu dan mulai petualangan baru.
+        </p>
+
+        <div class="category-grid">
+            <div class="category-card" onclick="filterCategory('Action')">
+                <div class="category-icon">⚔️</div>
+                <h3>Action</h3>
+            </div>
+
+            <div class="category-card" onclick="filterCategory('RPG')">
+                <div class="category-icon">🧙</div>
+                <h3>RPG</h3>
+            </div>
+
+            <div class="category-card" onclick="filterCategory('Sport')">
+                <<div class="product-image">
+    ⚽
+    <span class="discount-badge">-15%</span>
+    <button class="wishlist" onclick="toggleWishlist(this)">♥</button>
+</div>>⚽</div>
+<div class="product-image"><div class="product-image">
+    <img src="bola.jpg/" alt="Foto Bola">
+    <span class="discount-badge">-15%</span>
+    <button class="wishlist" onclick="toggleWishlist(this)">♥</button>
+</div>
+</div>
+                <h3>Sport</h3>
+            </div>
+
+            <div class="category-card" onclick="filterCategory('Racing')">
+                <div class="category-icon">🏎️</div>
+                <h3>Racing</h3>
+            </div>
+
+            <div class="category-card" onclick="filterCategory('Strategy')">
+                <div class="category-icon">♟️</div>
+                <h3>Strategy</h3>
+            </div>
+
+            <div class="category-card" onclick="filterCategory('Horror')">
+                <div class="category-icon">👻</div>
+                <h3>Horror</h3>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- PROMO -->
+<section class="container">
+    <div class="promo">
+        <div>
+            <h2>MEGA SALE GAMING!</h2>
+
+            <p>
+                Dapatkan diskon hingga
+                <strong>70%</strong>
+                untuk game pilihan.
+            </p>
+
+            <div class="countdown">
+                <div class="time-box">
+                    <b id="days">00</b>
+                    <span>HARI</span>
+                </div>
+
+                <div class="time-box">
+                    <b id="hours">00</b>
+                    <span>JAM</span>
+                </div>
+
+                <div class="time-box">
+                    <b id="minutes">00</b>
+                    <span>MENIT</span>
+                </div>
+
+                <div class="time-box">
+                    <b id="seconds">00</b>
+                    <span>DETIK</span>
+                </div>
+            </div>
+        </div>
+
+        <a href="#products" class="btn btn-primary">
+            Lihat Promo
+        </a>
+    </div>
+</section>
+
+<!-- PRODUCTS -->
+<section class="section" id="products">
+    <div class="container">
+        <h2 class="section-title">Game Populer</h2>
+
+        <p class="section-subtitle">
+            Game pilihan dengan harga terbaik untukmu.
+        </p>
+
+        <div class="product-toolbar">
+            <div class="filter-buttons">
+                <button
+                    class="filter-btn active"
+                    onclick="filterCategory('All',this)"
+                >
+                    Semua
+                </button>
+
+                <button
+                    class="filter-btn"
+                    onclick="filterCategory('Action',this)"
+                >
+                    Action
+                </button>
+
+                <button
+                    class="filter-btn"
+                    onclick="filterCategory('RPG',this)"
+                >
+                    RPG
+                </button>
+
+                <button
+                    class="filter-btn"
+                    onclick="filterCategory('Sport',this)"
+                >
+                    Sport
+                </button>
+
+                <button
+                    class="filter-btn"
+                    onclick="filterCategory('Racing',this)"
+                >
+                    Racing
+                </button>
+            </div>
+
+            <select
+                class="sort-select"
+                id="sortSelect"
+                onchange="sortProducts()"
+            >
+                <option value="default">Urutkan</option>
+                <option value="low">Harga Terendah</option>
+                <option value="high">Harga Tertinggi</option>
+                <option value="name">Nama A-Z</option>
+            </select>
+        </div>
+
+        <div class="product-grid" id="productGrid">
+
+            <!-- PRODUCT 1 -->
+            <div class="product-card"
+                data-name="Cyber Warriors"
+                data-category="Action"
+                data-price="85000">
+
+                <div class="product-image">
+                    🎮
+                    <span class="discount-badge">-30%</span>
+                    <button class="wishlist" onclick="toggleWishlist(this)">♥</button>
+                </div>
+
+                <div class="product-info">
+                    <div class="product-category">Action</div>
+                    <h3>Cyber Warriors</h3>
+                    <div class="rating">★★★★★ (4.9)</div>
+                    <div class="price-row">
+                        <div>
+                            <div class="price">Rp85.000</div>
+                            <div class="old-price">Rp120.000</div>
+                        </div>
+                        <button class="add-button"
+                            onclick="addToCart('Cyber Warriors',85000)">
+                            + Keranjang
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PRODUCT 2 -->
+            <div class="product-card"
+                data-name="Shadow Legends"
+                data-category="RPG"
+                data-price="95000">
+
+                <div class="product-image">
+                    🐉
+                    <span class="discount-badge">-20%</span>
+                    <button class="wishlist" onclick="toggleWishlist(this)">♥</button>
+                </div>
+
+                <div class="product-info">
+                    <div class="product-category">RPG</div>
+                    <h3>Shadow Legends</h3>
+                    <div class="rating">★★★★★ (4.8)</div>
+                    <div class="price-row">
+                        <div>
+                            <div class="price">Rp95.000</div>
+                            <div class="old-price">Rp120.000</div>
+                        </div>
+                        <button class="add-button"
+                            onclick="addToCart('Shadow Legends',95000)">
+                            + Keranjang
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PRODUCT 3 -->
+            <div class="product-card"
+                data-name="Football Champion"
+                data-category="Sport"
+                data-price="110000">
+
+                <div class="product-image">
+                    ⚽
+                    <span class="discount-badge">-15%</span>
+                    <button class="wishlist" onclick="toggleWishlist(this)">♥</button>
+                </div>
+
+                <div class="product-info">
+                    <div class="product-category">Sport</div>
+                    <h3>Football Champion</h3>
+                    <div class="rating">★★★★☆ (4.5)</div>
+                    <div class="price-row">
+                        <div>
+                            <div class="price">Rp110.000</div>
+                            <div class="old-price">Rp130.000</div>
+                        </div>
+                        <button class="add-button"
+                            onclick="addToCart('Football Champion',110000)">
+                            + Keranjang
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PRODUCT 4 -->
+            <div class="product-card"
+                data-name="Street Racing X"
+                data-category="Racing"
+                data-price="75000">
+
+                <div class="product-image">
+                    🏎️
+                    <span class="discount-badge">-25%</span>
+                    <button class="wishlist" onclick="toggleWishlist(this)">♥</button>
+                </div>
+
+                <div class="product-info">
+                    <div class="product-category">Racing</div>
+                    <h3>Street Racing X</h3>
+                    <div class="rating">★★★★★ (4.7)</div>
+                    <div class="price-row">
+                        <div>
+                            <div class="price">Rp75.000</div>
+                            <div class="old-price">Rp100.000</div>
+                        </div>
+                        <button class="add-button"
+                            onclick="addToCart('Street Racing X',75000)">
+                            + Keranjang
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PRODUCT 5 -->
+            <div class="product-card"
+                data-name="Magic Kingdom"
+                data-category="RPG"
+                data-price="125000">
+
+                <div class="product-image">
+                    🧙
+                    <span class="discount-badge">-10%</span>
+                    <button class="wishlist" onclick="toggleWishlist(this)">♥</button>
+                </div>
+
+                <div class="product-info">
+                    <div class="product-category">RPG</div>
+                    <h3>Magic Kingdom</h3>
+                    <div class="rating">★★★★★ (4.9)</div>
+                    <div class="price-row">
+                        <div>
+                            <div class="price">Rp125.000</div>
+                            <div class="old-price">Rp140.000</div>
+                        </div>
+                        <button class="add-button"
+                            onclick="addToCart('Magic Kingdom',125000)">
+                            + Keranjang
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PRODUCT 6 -->
+            <div class="product-card"
+                data-name="Space Assault"
+                data-category="Action"
+                data-price="90000">
+
+                <div class="product-image">
+                    🚀
+                    <span class="discount-badge">-20%</span>
+                    <button class="wishlist" onclick="toggleWishlist(this)">♥</button>
+                </div>
+
+                <div class="product-info">
+                    <div class="product-category">Action</div>
+                    <h3>Space Assault</h3>
+                    <div class="rating">★★★★☆ (4.4)</div>
+                    <div class="price-row">
+                        <div>
+                            <div class="price">Rp90.000</div>
+                            <div class="old-price">Rp115.000</div>
+                        </div>
+                        <button class="add-button"
+                            onclick="addToCart('Space Assault',90000)">
+                            + Keranjang
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PRODUCT 7 -->
+            <div class="product-card"
+                data-name="Nightmare House"
+                data-category="Horror"
+                data-price="65000">
+
+                <div class="product-image">
+                    👻
+                    <span class="discount-badge">-35%</span>
+                    <button class="wishlist" onclick="toggleWishlist(this)">♥</button>
+                </div>
+
+                <div class="product-info">
+                    <div class="product-category">Horror</div>
+                    <h3>Nightmare House</h3>
+                    <div class="rating">★★★★★ (4.8)</div>
+                    <div class="price-row">
+                        <div>
+                            <div class="price">Rp65.000</div>
+                            <div class="old-price">Rp100.000</div>
+                        </div>
+                        <button class="add-button"
+                            onclick="addToCart('Nightmare House',65000)">
+                            + Keranjang
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PRODUCT 8 -->
+            <div class="product-card"
+                data-name="War Tactics"
+                data-category="Strategy"
+                data-price="105000">
+
+                <div class="product-image">
+                    🛡️
+                    <span class="discount-badge">-15%</span>
+                    <button class="wishlist" onclick="toggleWishlist(this)">♥</button>
+                </div>
+
+                <div class="product-info">
+                    <div class="product-category">Strategy</div>
+                    <h3>War Tactics</h3>
+                    <div class="rating">★★★★☆ (4.6)</div>
+                    <div class="price-row">
+                        <div>
+                            <div class="price">Rp105.000</div>
+                            <div class="old-price">Rp125.000</div>
+                        </div>
+                        <button class="add-button"
+                            onclick="addToCart('War Tactics',105000)">
+                            + Keranjang
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="empty-result" id="emptyResult">
+            Game tidak ditemukan.
+        </div>
+    </div>
+</section>
+
+<!-- FEATURES -->
+<section class="section" id="features">
+    <div class="container">
+        <h2 class="section-title">Kenapa Memilih Kami?</h2>
+
+        <p class="section-subtitle">
+            Kami memberikan pengalaman belanja digital yang nyaman.
+        </p>
+
+        <div class="feature-grid">
+            <div class="feature-card">
+                <div class="feature-icon">⚡</div>
+                <h3>Pengiriman Instan</h3>
+                <p>
+                    Produk digital diproses dengan cepat setelah
+                    pembayaran berhasil dikonfirmasi.
+                </p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">🔒</div>
+                <h3>Transaksi Aman</h3>
+                <p>
+                    Sistem transaksi dirancang untuk memberikan
+                    pengalaman belanja yang lebih aman.
+                </p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">🎁</div>
+                <h3>Banyak Promo</h3>
+                <p>
+                    Nikmati berbagai penawaran dan diskon menarik
+                    untuk game favoritmu.
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- TESTIMONIAL -->
+<section class="section">
+    <div class="container">
+        <h2 class="section-title">Kata Pelanggan</h2>
+
+        <p class="section-subtitle">
+            Pengalaman para gamer yang sudah berbelanja.
+        </p>
+
+        <div class="testimonial-grid">
+            <div class="testimonial">
+                <div class="stars">★★★★★</div>
+                <p>
+                    "Tampilan websitenya bagus dan mudah digunakan.
+                    Saya suka koleksi gamenya."
+                </p>
+
+                <div class="customer">
+                    <div class="avatar">A</div>
+                    <div>
+                        <h4>Andi</h4>
+                        <small>Gamer</small>
+                    </div>
+                </div>
+            </div>
+
+            <div class="testimonial">
+                <div class="stars">★★★★★</div>
+                <p>
+                    "Harga produknya menarik dan proses pemesanannya
+                    sangat mudah."
+                </p>
+
+                <div class="customer">
+                    <div class="avatar">B</div>
+                    <div>
+                        <h4>Budi</h4>
+                        <small>Customer</small>
+                    </div>
+                </div>
+            </div>
+
+            <div class="testimonial">
+                <div class="stars">★★★★★</div>
+                <p>
+                    "Saya suka desain dark mode dan warna neon yang
+                    digunakan pada website ini."
+                </p>
+
+                <div class="customer">
+                    <div class="avatar">C</div>
+                    <div>
+                        <h4>Citra</h4>
+                        <small>Customer</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- NEWSLETTER -->
+<section class="section" id="contact">
+    <div class="container">
+        <div class="newsletter">
+            <h2>Join Our Gaming Community</h2>
+
+            <p>
+                Daftarkan email untuk mendapatkan informasi promo terbaru.
+            </p>
+
+            <form class="newsletter-form" id="newsletterForm">
+                <input
+                    type="email"
+                    placeholder="Masukkan email kamu..."
+                    required
+                >
+
+                <button class="btn btn-primary" type="submit">
+                    Subscribe
+                </button>
+            </form>
+        </div>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <div class="container">
+        <div class="footer-grid">
+            <div class="footer-about">
+                <a href="#" class="logo">
+                    GAME<span>ZONE</span>
+                </a>
+
+                <p>
+                    GameZone merupakan contoh tampilan toko game
+                    digital yang dibuat untuk kebutuhan demonstrasi
+                    dan pengembangan website.
+                </p>
+            </div>
+
+            <div class="footer-column">
+                <h3>Menu</h3>
+                <a href="#home">Home</a>
+                <a href="#categories">Kategori</a>
+                <a href="#products">Produk</a>
+                <a href="#features">Keunggulan</a>
+            </div>
+
+            <div class="footer-column">
+                <h3>Bantuan</h3>
+                <a href="#">Pusat Bantuan</a>
+                <a href="#">Cara Membeli</a>
+                <a href="#">Kebijakan</a>
+                <a href="#">FAQ</a>
+            </div>
+
+            <div class="footer-column">
+                <h3>Sosial Media</h3>
+                <a href="#">Instagram</a>
+                <a href="#">Facebook</a>
+                <a href="#">TikTok</a>
+                <a href="#">Discord</a>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            © 2026 GameZone. All Rights Reserved.
+        </div>
+    </div>
+</footer>
+
+<!-- OVERLAY -->
+<div class="overlay" id="overlay" onclick="closeCart()"></div>
+
+<!-- CART DRAWER -->
+<div class="cart-drawer" id="cartDrawer">
+    <div class="drawer-header">
+        <h2>Keranjang Belanja</h2>
+        <button class="close-btn" onclick="closeCart()">×</button>
+    </div>
+
+    <div class="cart-items" id="cartItems">
+        <p style="color:var(--muted)">
+            Keranjang masih kosong.
+        </p>
+    </div>
+
+    <div class="cart-footer">
+        <div class="cart-total">
+            <span>Total</span>
+            <strong id="cartTotal">Rp0</strong>
+        </div>
+
+        <button class="checkout-button" onclick="checkout()">
+            Checkout Sekarang
+        </button>
+    </div>
+</div>
+
+<!-- PRODUCT MODAL -->
+<div class="modal" id="productModal">
+    <div class="modal-content">
+        <button class="modal-close" onclick="closeModal()">×</button>
+
+        <div class="modal-image" id="modalImage">🎮</div>
+
+        <h2 id="modalTitle">Nama Game</h2>
+
+        <p id="modalDescription">
+            Deskripsi game akan muncul di sini.
+        </p>
+
+        <h3 id="modalPrice" style="color:var(--green)">
+            Rp0
+        </h3>
+
+        <br>
+
+        <button
+            class="btn btn-primary"
+            onclick="addModalProduct()"
+        >
+            Tambahkan ke Keranjang
+        </button>
+    </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast">
+    Berhasil!
+</div>
+
+<script>
+/* =====================================
+   01. DATA PRODUK
+===================================== */
+
+const products = [
+    {
+        name: "Cyber Warriors",
+        price: 85000,
+        category: "Action",
+        icon: "🎮",
+        description: "Game aksi futuristik dengan pertarungan seru."
+    },
+    {
+        name: "Shadow Legends",
+        price: 95000,
+        category: "RPG",
+        icon: "🐉",
+        description: "Petualangan fantasi dengan dunia luas."
+    },
+    {
+        name: "Football Champion",
+        price: 110000,
+        category: "Sport",
+        icon: "⚽",
+        description: "Rasakan pertandingan sepak bola yang seru."
+    },
+    {
+        name: "Street Racing X",
+        price: 75000,
+        category: "Racing",
+        icon: "🏎️",
+        description: "Balapan jalanan dengan banyak pilihan mobil."
+    },
+    {
+        name: "Magic Kingdom",
+        price: 125000,
+        category: "RPG",
+        icon: "🧙",
+        description: "Bangun kerajaan dan jelajahi dunia sihir."
+    },
+    {
+        name: "Space Assault",
+        price: 90000,
+        category: "Action",
+        icon: "🚀",
+        description: "Pertempuran luar angkasa yang menegangkan."
+    },
+    {
+        name: "Nightmare House",
+        price: 65000,
+        category: "Horror",
+        icon: "👻",
+        description: "Game horor penuh misteri dan kejutan."
+    },
+    {
+        name: "War Tactics",
+        price: 105000,
+        category: "Strategy",
+        icon: "🛡️",
+        description: "Susun strategi dan pimpin pasukanmu."
+    }
+];
+
+/* =====================================
+   02. CART DATA
+===================================== */
+
+let cart = [];
+
+let currentModalProduct = null;
+
+let currentCategory = "All";
+
+/* =====================================
+   03. FORMAT RUPIAH
+===================================== */
+
+function formatRupiah(number) {
+    return new Intl.NumberFormat("id-ID", {
+        style: "currency",
+        currency: "IDR",
+        maximumFractionDigits: 0
+    }).format(number);
+}
+
+/* =====================================
+   04. TOAST NOTIFICATION
+===================================== */
+
+function showToast(message) {
+    const toast = document.getElementById("toast");
+
+    toast.textContent = message;
+
+    toast.classList.add("show");
+
+    setTimeout(() => {
+        toast.classList.remove("show");
+    }, 2500);
+}
+
+/* =====================================
+   05. ADD TO CART
+===================================== */
+
+function addToCart(name, price) {
+    const existing = cart.find(item => item.name === name);
+
+    if (existing) {
+        existing.quantity++;
+    } else {
+        cart.push({
+            name: name,
+            price: price,
+            quantity: 1
+        });
+    }
+
+    updateCart();
+
+    showToast(name + " berhasil ditambahkan!");
+}
+
+/* =====================================
+   06. UPDATE CART
+===================================== */
+
+function updateCart() {
+    const cartItems = document.getElementById("cartItems");
+
+    const cartCount = document.getElementById("cartCount");
+
+    const cartTotal = document.getElementById("cartTotal");
+
+    let total = 0;
+
+    let quantityTotal = 0;
+
+    if (cart.length === 0) {
+        cartItems.innerHTML =
+            '<p style="color:var(--muted)">Keranjang masih kosong.</p>';
+    } else {
+        cartItems.innerHTML = cart.map((item, index) => {
+            const subtotal = item.price * item.quantity;
+
+            total += subtotal;
+
+            quantityTotal += item.quantity;
+
+            return `
+                <div class="cart-item">
+                    <div class="cart-item-info">
+                        <h4>${item.name}</h4>
+                        <p>${formatRupiah(item.price)} × ${item.quantity}</p>
+                    </div>
+
+                    <button
+                        class="remove-item"
+                        onclick="removeFromCart(${index})"
+                    >
+                        Hapus
+                    </button>
+                </div>
+            `;
+        }).join("");
+    }
+
+    if (cart.length > 0) {
+        quantityTotal = cart.reduce(
+            (sum, item) => sum + item.quantity,
+            0
+        );
+    }
+
+    cartCount.textContent = quantityTotal;
+
+    cartTotal.textContent = formatRupiah(total);
+}
+
+/* =====================================
+   07. REMOVE CART
+===================================== */
+
+function removeFromCart(index) {
+    cart.splice(index, 1);
+
+    updateCart();
+
+    showToast("Produk dihapus dari keranjang.");
+}
+
+/* =====================================
+   08. OPEN CART
+===================================== */
+
+function openCart() {
+    document.getElementById("cartDrawer")
+        .classList.add("open");
+
+    document.getElementById("overlay")
+        .classList.add("show");
+}
+
+/* =====================================
+   09. CLOSE CART
+===================================== */
+
+function closeCart() {
+    document.getElementById("cartDrawer")
+        .classList.remove("open");
+
+    document.getElementById("overlay")
+        .classList.remove("show");
+}
+
+/* =====================================
+   10. CHECKOUT
+===================================== */
+
+function checkout() {
+    if (cart.length === 0) {
+        showToast("Keranjang masih kosong!");
+
+        return;
+    }
+
+    const total = cart.reduce(
+        (sum, item) => sum + item.price * item.quantity,
+        0
+    );
+
+    alert(
+        "Checkout simulasi berhasil!\nTotal: " +
+        formatRupiah(total) +
+        "\n\nWebsite demo ini belum terhubung ke pembayaran."
+    );
+
+    cart = [];
+
+    updateCart();
+
+    closeCart();
+}
+
+/* =====================================
+   11. WISHLIST
+===================================== */
+
+function toggleWishlist(button) {
+    button.classList.toggle("active");
+
+    if (button.classList.contains("active")) {
+        button.textContent = "♥";
+
+        showToast("Ditambahkan ke wishlist!");
+    } else {
+        button.textContent = "♥";
+
+        showToast("Dihapus dari wishlist!");
+    }
+}
+
+/* =====================================
+   12. SEARCH PRODUCT
+===================================== */
+
+function searchProducts() {
+    const keyword = document
+        .getElementById("searchInput")
+        .value
+        .toLowerCase();
+
+    const cards = document.querySelectorAll(".product-card");
+
+    let found = 0;
+
+    cards.forEach(card => {
+        const name = card.dataset.name.toLowerCase();
+
+        const category = card.dataset.category.toLowerCase();
+
+        const match =
+            name.includes(keyword) ||
+            category.includes(keyword);
+
+        card.style.display = match ? "block" : "none";
+
+        if (match) found++;
+    });
+
+    document.getElementById("emptyResult").style.display =
+        found === 0 ? "block" : "none";
+}
+
+/* =====================================
+   13. LIVE SEARCH
+===================================== */
+
+document
+    .getElementById("searchInput")
+    .addEventListener("input", searchProducts);
+
+/* =====================================
+   14. FILTER CATEGORY
+===================================== */
+
+function filterCategory(category, button) {
+    currentCategory = category;
+
+    const cards = document.querySelectorAll(".product-card");
+
+    let found = 0;
+
+    cards.forEach(card => {
+        const cardCategory = card.dataset.category;
+
+        const match =
+            category === "All" ||
+            cardCategory === category;
+
+        card.style.display = match ? "block" : "none";
+
+        if (match) found++;
+    });
+
+    document.getElementById("emptyResult").style.display =
+        found === 0 ? "block" : "none";
+
+    document.querySelectorAll(".filter-btn")
+        .forEach(btn => btn.classList.remove("active"));
+
+    if (button) {
+        button.classList.add("active");
+    } else if (category === "All") {
+        document.querySelector(".filter-btn").classList.add("active");
+    }
+
+    document.getElementById("products").scrollIntoView({
+        behavior: "smooth"
+    });
+}
+
+/* =====================================
+   15. SORT PRODUCTS
+===================================== */
+
+function sortProducts() {
+    const select = document.getElementById("sortSelect");
+
+    const value = select.value;
+
+    const grid = document.getElementById("productGrid");
+
+    const cards = Array.from(
+        grid.querySelectorAll(".product-card")
+    );
+
+    cards.sort((a, b) => {
+        if (value === "low") {
+            return Number(a.dataset.price) -
+                   Number(b.dataset.price);
+        }
+
+        if (value === "high") {
+            return Number(b.dataset.price) -
+                   Number(a.dataset.price);
+        }
+
+        if (value === "name") {
+            return a.dataset.name.localeCompare(
+                b.dataset.name
+            );
+        }
+
+        return 0;
+    });
+
+    cards.forEach(card => grid.appendChild(card));
+
+    filterCategory(currentCategory);
+}
+
+/* =====================================
+   16. PRODUCT MODAL
+===================================== */
+
+function openProduct(name) {
+    const product = products.find(
+        item => item.name === name
+    );
+
+    if (!product) return;
+
+    currentModalProduct = product;
+
+    document.getElementById("modalImage").textContent =
+        product.icon;
+
+    document.getElementById("modalTitle").textContent =
+        product.name;
+
+    document.getElementById("modalDescription").textContent =
+        product.description;
+
+    document.getElementById("modalPrice").textContent =
+        formatRupiah(product.price);
+
+    document.getElementById("productModal")
+        .classList.add("show");
+}
+
+/* =====================================
+   17. CLOSE MODAL
+===================================== */
+
+function closeModal() {
+    document.getElementById("productModal")
+        .classList.remove("show");
+}
+
+/* =====================================
+   18. ADD MODAL PRODUCT
+===================================== */
+
+function addModalProduct() {
+    if (!currentModalProduct) return;
+
+    addToCart(
+        currentModalProduct.name,
+        currentModalProduct.price
+    );
+
+    closeModal();
+}
+
+/* =====================================
+   19. NEWSLETTER
+===================================== */
+
+document
+    .getElementById("newsletterForm")
+    .addEventListener("submit", function(event) {
+        event.preventDefault();
+
+        showToast("Terima kasih sudah berlangganan!");
+
+        this.reset();
+    });
+
+/* =====================================
+   20. MOBILE MENU
+===================================== */
+
+document
+    .getElementById("menuToggle")
+    .addEventListener("click", function() {
+        document
+            .getElementById("navLinks")
+            .classList.toggle("show");
+    });
+
+/* =====================================
+   21. CLOSE MENU AFTER CLICK
+===================================== */
+
+document
+    .querySelectorAll(".nav-links a")
+    .forEach(link => {
+        link.addEventListener("click", () => {
+            document
+                .getElementById("navLinks")
+                .classList.remove("show");
+        });
+    });
+
+/* =====================================
+   22. COUNTDOWN PROMO
+===================================== */
+
+const promoEnd = new Date();
+
+promoEnd.setDate(promoEnd.getDate() + 3);
+
+function updateCountdown() {
+    const now = new Date();
+
+    const difference = promoEnd - now;
+
+    if (difference <= 0) return;
+
+    const days = Math.floor(
+        difference / (1000 * 60 * 60 * 24)
+    );
+
+    const hours = Math.floor(
+        (difference / (1000 * 60 * 60)) % 24
+    );
+
+    const minutes = Math.floor(
+        (difference / (1000 * 60)) % 60
+    );
+
+    const seconds = Math.floor(
+        (difference / 1000) % 60
+    );
+
+    document.getElementById("days").textContent =
+        String(days).padStart(2,"0");
+
+    document.getElementById("hours").textContent =
+        String(hours).padStart(2,"0");
+
+    document.getElementById("minutes").textContent =
+        String(minutes).padStart(2,"0");
+
+    document.getElementById("seconds").textContent =
+        String(seconds).padStart(2,"0");
+}
+
+setInterval(updateCountdown,1000);
+
+updateCountdown();
+
+/* =====================================
+   23. KEYBOARD SHORTCUT
+===================================== */
+
+document.addEventListener("keydown", function(event) {
+    if (event.key === "Escape") {
+        closeCart();
+
+        closeModal();
+    }
+});
+
+/* =====================================
+   24. INITIALIZE WEBSITE
+===================================== */
+
+document.addEventListener("DOMContentLoaded", function() {
+    updateCart();
+
+    console.log("GameZone Website Ready!");
+
+    console.log("Selamat datang di GameZone.");
+});
+
+/* =====================================
+   25. SCROLL EFFECT
+===================================== */
+
+window.addEventListener("scroll", function() {
+    const header = document.querySelector("header");
+
+    if (window.scrollY > 50) {
+        header.style.boxShadow =
+            "0 5px 25px rgba(0,0,0,.4)";
+    } else {
+        header.style.boxShadow = "none";
+    }
+});
+
+/* =====================================
+   26. PREVENT EMPTY SEARCH
+===================================== */
+
+function clearSearch() {
+    document.getElementById("searchInput").value = "";
+
+    searchProducts();
+}
+
+/* =====================================
+   27. FORMAT INPUT
+===================================== */
+
+function validateEmail(email) {
+    const pattern =
+        /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    return pattern.test(email);
+}
+
+/* =====================================
+   28. PRODUCT COUNT
+===================================== */
+
+function getProductCount() {
+    return document.querySelectorAll(
+        ".product-card"
+    ).length;
+}
+
+console.log(
+    "Total produk:",
+    getProductCount()
+);
+
+/* =====================================
+   29. CART SUMMARY
+===================================== */
+
+function getCartSummary() {
+    return cart.map(item => ({
+        product: item.name,
+        quantity: item.quantity,
+        subtotal: item.price * item.quantity
+    }));
+}
+
+/* =====================================
+   30. RESET FILTER
+===================================== */
+
+function resetFilters() {
+    currentCategory = "All";
+
+    document.getElementById("searchInput").value = "";
+
+    document.getElementById("sortSelect").value = "default";
+
+    filterCategory("All");
+}
+</script>
+
+</body>
+</html>
